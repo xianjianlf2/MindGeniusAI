@@ -78,6 +78,23 @@ docker run -p 3000:3000 -e OPENAI_API_KEY=sk-... ghcr.io/xianjianlf2/mindgeniusa
 
 [![Deploy to Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/new-space?sdk=docker&name=mindgenius) —— 在 Hugging Face Spaces 免费跑（Docker）。保留 `sdk: docker` / `app_port: 3000`；把 `OPENAI_API_KEY` 设为 secret 或留空走访客自带。
 
+### 部署到 Floo
+
+[Floo](https://getfloo.com) 为智能体运行生产级 Web 应用，托管、secrets/env 与日志都通过它的远程 MCP server 管理。先把你的智能体连接到 Floo，再让它部署本仓库：
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": { "Authorization": "Bearer ${FLOO_KEY}" }
+    }
+  }
+}
+```
+
+让智能体把根目录的 `Dockerfile` 部署为单个服务，端口 `3000`（健康检查：`/api/health`），设置 `LLM_PROVIDER=openai`，并把 `OPENAI_API_KEY` 设为 secret；也可以不设 Key，让每位访客在**「设置」**里自带。公开 demo 另设 `DEMO_DAILY_LIMIT=5`。Floo offers a 7-day free trial. 详见 [Floo MCP 文档](https://getfloo.com/docs/guides/mcp)。
+
 > 🛡 托管护栏（保护免费实例）：单文件 ≤ `MAX_UPLOAD_MB`（默认 10MB）、最多索引 `MAX_INDEXED_DOCS` 篇（默认 20）、单篇 ≤ `MAX_CHUNKS_PER_DOC` 块；设 `DISABLE_UPLOAD=true` 可彻底关上传。配合服务端 Key 留空，你的 API 成本为零。
 
 ## 🗂 脚本

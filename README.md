@@ -78,6 +78,23 @@ Omit the key to let each visitor bring their own from **Settings**. To run a pub
 
 [![Deploy to Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/deploy-to-spaces-lg.svg)](https://huggingface.co/new-space?sdk=docker&name=mindgenius) — free on Hugging Face Spaces (Docker). Keep `sdk: docker` / `app_port: 3000`; set `OPENAI_API_KEY` as a secret or leave it empty.
 
+### Deploy on Floo
+
+[Floo](https://getfloo.com) runs production web apps for agents, with hosting, secrets/env, and logs managed through its remote MCP server. Connect your agent to Floo, then ask it to deploy this repo:
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": { "Authorization": "Bearer ${FLOO_KEY}" }
+    }
+  }
+}
+```
+
+Ask the agent to deploy the root `Dockerfile` as a single service on port `3000` (health check: `/api/health`), with `LLM_PROVIDER=openai` and `OPENAI_API_KEY` set as a secret, or leave the key unset so each visitor brings their own from **Settings**. For a public demo, also set `DEMO_DAILY_LIMIT=5`. Floo offers a 7-day free trial. See the [Floo MCP docs](https://getfloo.com/docs/guides/mcp).
+
 ## 🗂 Scripts
 
 | Command | What it does |
